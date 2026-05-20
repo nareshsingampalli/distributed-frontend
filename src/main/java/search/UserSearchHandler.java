@@ -66,11 +66,11 @@ public class UserSearchHandler implements OnRequestCallback {
 
         List<FrontendSearchResponse.SearchResultInfo> searchResultInfoList = new ArrayList<>();
 
-        for ( int i = 0 ; i < searchClusterResponse.getRelevantDocumentsCount() && i < maxResults ; i ++) {
+        for (int i = 0; i < searchClusterResponse.getRelevantDocumentsCount() && i < maxResults; i++) {
 
             int normalizedDocumentScore = normalizeScore(searchClusterResponse.getRelevantDocuments(i).getScore(), maxScore);
             if (normalizedDocumentScore < minScore) {
-                break;
+                continue; // break in the lecture is an error
             }
 
             String documentName = searchClusterResponse.getRelevantDocuments(i).getDocumentName();
@@ -109,7 +109,7 @@ public class UserSearchHandler implements OnRequestCallback {
     }
 
     private static double getMaxScore(SearchModel.Response searchClusterResponse) {
-        if ( searchClusterResponse.getRelevantDocumentsCount() == 0) {
+        if (searchClusterResponse.getRelevantDocumentsCount() == 0) {
             return 0;
         }
         return searchClusterResponse.getRelevantDocumentsList()
@@ -134,7 +134,7 @@ public class UserSearchHandler implements OnRequestCallback {
             byte[] payloadBody = client.sendTask(coordinatorAddress, searchRequest.toByteArray()).join();
 
             return SearchModel.Response.parseFrom(payloadBody);
-        } catch (InterruptedException | KeeperException |  InvalidProtocolBufferException e) {
+        } catch (InterruptedException | KeeperException | InvalidProtocolBufferException e) {
             e.printStackTrace();
             return SearchModel.Response.getDefaultInstance();
         }

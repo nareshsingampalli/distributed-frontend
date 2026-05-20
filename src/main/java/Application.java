@@ -1,5 +1,4 @@
 import cluster.management.ServiceRegistry;
-import networking.OnRequestCallback;
 import networking.WebServer;
 import org.apache.zookeeper.KeeperException;
 import org.apache.zookeeper.WatchedEvent;
@@ -9,6 +8,9 @@ import search.UserSearchHandler;
 
 import java.io.IOException;
 
+/**
+ * Search Web Application - Distributed Search Part 3
+ */
 public class Application implements Watcher {
     private static final String ZOOKEEPER_ADDRESS = "localhost:2181";
     private static final int SESSION_TIMEOUT = 3000;
